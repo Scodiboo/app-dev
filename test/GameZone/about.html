@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About GameZone</title>
+    <style>
+        /* --- Base body --- */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background-image: url("/pic/background1.jpeg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(90deg,#111,#1c1c1c);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00ffc8;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ffc8;
+            text-shadow: 0 0 10px #00ffc8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul li a:hover {
+            color: #00ffc8;
+        }
+
+        /* --- Main Container --- */
+        .main-container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,255,200,0.5);
+        }
+
+        /* --- Section Titles --- */
+        h1, h2 {
+            color: #00ffc8;
+            text-shadow: 0 0 8px #00ffc8;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #fff;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* --- Team Section --- */
+        .team-member {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .team-member strong {
+            color: #00ffc8;
+            font-size: 16px;
+        }
+
+        /* --- CTA Button --- */
+        .cta-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg,#00ffc8,#0066ff);
+            color: black;
+            font-weight: bold;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 0 15px #00ffc8;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Section Divider --- */
+        .divider {
+            height: 2px;
+            background: #00ffc8;
+            margin: 30px 0;
+            border-radius: 1px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">GameZone</div>
+        <nav>
+            <ul>
+                <li><a href="test.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <h1>About GameZone</h1>
+        <p>Welcome to GameZone! Your ultimate hub for discovering the hottest web-based online games, hidden gems, and interactive community favorites. We test, review, and highlight games that are fun, challenging, and accessible to everyone.</p>
+
+        <div class="divider"></div>
+
+        <h2>What We Offer</h2>
+        <ul>
+            <li>Curated online games with ratings and reviews</li>
+            <li>Weekly top picks and hidden gems</li>
+            <li>Guides, walkthroughs, and tips for players</li>
+            <li>Interactive community suggestions</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h2>Meet Our Founder</h2>
+        <div class="team-member">
+            <strong>Barbie Capao</strong>
+            <p>Founder & Lead Gamer. Exploring web-based games for over 5 years and sharing the best gaming experiences with the community.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Join the Community</h2>
+        <p>Have a game to recommend or want your favorite web games featured? <a href="contact.html" class="cta-button">Reach out to us</a> or join our Discord server!</p>
+
+        <div class="divider"></div>
+
+        <h2>Game of the Month</h2>
+        <p>Every month, we highlight one standout game that’s capturing the attention of our community. Check back regularly to see what’s trending!</p>
+    </div>
+</body>
+</html>

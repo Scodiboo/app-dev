@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="gameTitleDynamic">Game Detail</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg,#111,#1a1a1a);
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #111;
+    border-bottom: 2px solid #00ffc8;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+header h1 {
+    margin: 0;
+    color: #00ffc8;
+    text-shadow: 0 0 8px #00ffc8;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: #00ffc8;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* APP HEADER (Play Store style) */
+.app-header {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+.app-header img {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,255,200,0.5);
+    object-fit: cover;
+}
+.app-info h2 {
+    margin: 0;
+    color: #00ffc8;
+    font-size: 2em;
+}
+.developer {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.install-btn {
+    margin-top: 15px;
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg,#00ffc8,#0066ff);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ffc8;
+    transition: all 0.3s;
+}
+.install-btn:hover {
+    transform: scale(1.05);
+}
+
+/* RATING SECTION */
+.rating-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+    color: #ccc;
+}
+.rating-score {
+    font-size: 30px;
+    font-weight: bold;
+    color: #fff;
+}
+.stars {
+    color: gold;
+    font-size: 24px;
+}
+
+/* DESCRIPTION */
+.description {
+    margin-top: 25px;
+    font-size: 15px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* SCREENSHOTS */
+.screenshots {
+    margin-top: 30px;
+}
+.screenshots h3 {
+    color: #00ffc8;
+    margin-bottom: 20px;
+}
+.screenshots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+.screenshot {
+    width: 100%;
+    height: 380px;
+    background: #222;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,255,200,0.2);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.screenshot:hover {
+    transform: scale(1.02);
+}
+
+/* REVIEWS */
+.reviews {
+    margin-top: 50px;
+}
+.reviews h3 {
+    color: #00ffc8;
+}
+.review-card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 10px rgba(0,255,200,0.2);
+}
+.review-user {
+    font-weight: bold;
+    color: #00ffc8;
+}
+.review-meta {
+    font-size: 13px;
+    color: #aaa;
+}
+
+/* SIMILAR GAMES */
+.similar {
+    margin-top: 50px;
+}
+.similar h3 {
+    color: #00ffc8;
+}
+.similar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(130px,1fr));
+    gap: 15px;
+}
+.similar-item {
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 10px;
+}
+.similar-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 12px rgba(0,255,200,0.3);
+}
+.similar-item p {
+    margin-top: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.similar-item:hover {
+    transform: scale(1.05);
+}
+
+/* LOADING */
+.loading {
+    text-align: center;
+    padding: 50px;
+    color: #aaa;
+}
+.loading::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 3px solid #00ffc8;
+    border-top: 3px transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 1s linear infinite;
+    margin-left: 10px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* GAME URL */
+.game-url {
+    margin-top: 20px;
+    padding: 15px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    border-left: 4px solid #00ffc8;
+}
+.game-url a {
+    color: #00ffc8;
+    text-decoration: none;
+    font-weight: bold;
+}
+.game-url a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    .app-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .rating-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .screenshots-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+header {
+    background: linear-gradient(90deg, #111, #1c1c1c);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #00ffc8;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ffc8;
+    text-shadow: 0 0 10px #00ffc8;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #00ffc8;
+}
+
+nav ul li button {
+    background: #00ffc8;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+nav ul li button:hover {
+    background: #00e6b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 id="headerTitle">GameZone</h1>
+    <div>
+        <nav>
+        <ul>
+            <li><a href="test.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <button onclick="logout()">Logout</button>
+        </ul>
+    </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div id="loading" class="loading">Loading game details...</div>
+    
+    <div id="gameContent" style="display: none;">
+        <div class="app-header">
+            <img id="gameLogo" alt="Game Logo">
+            <div class="app-info">
+                <h2 id="gameTitle"></h2>
+                <div class="developer">GameZone Studios</div>
+                <button class="install-btn" id="installButton">Install</button>
+                <div class="rating-row">
+                    <div><div class="rating-score" id="ratingScore">0</div><div class="stars" id="gameStars"></div></div>
+                    <div><div>1M+ Downloads</div><div>Everyone</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-url" id="gameUrlSection" style="display: none;">
+            <strong>🎮 Play Now:</strong> <a id="gameUrlLink" href="#" target="_blank"></a>
+        </div>
+
+        <div class="description" id="gameDescription"></div>
+
+        <div class="screenshots" id="screenshotsSection">
+            <h3>Screenshots</h3>
+            <div class="screenshots-grid" id="screenshotsContainer"></div>
+        </div>
+
+        <div class="reviews">
+            <h3>Ratings & Reviews</h3>
+            <div id="commentsSection"></div>
+        </div>
+
+        <div class="similar">
+            <h3>Similar Games</h3>
+            <div class="similar-grid" id="otherGamesGrid"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let gamesData = JSON.parse(localStorage.getItem('gamesData')) || [];
+
+const profileImages = [
+"/profile/coc.png",
+"/profile/cod.jpg",
+"/profile/crossfire.jpg",
+"/profile/elding.jpeg",
+"/profile/fortnite.png",
+"/profile/garena.png",
+"/profile/hok.png"
+];
+
+const reviewTexts = [
+"Absolutely love this game!",
+"Very addictive and fun.",
+"Graphics are amazing.",
+"Could use improvements.",
+"Best game this year.",
+"Controls responsive.",
+"Highly recommended!",
+"Really enjoyable!",
+"Worth downloading!",
+"Perfect casual gaming!"
+];
+
+const placeholderImage =
+"data:image/svg+xml;utf8," +
+encodeURIComponent(`
+<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>
+  <rect width='100%' height='100%' fill='#222'/>
+  <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'
+        fill='#00ffc8' font-size='18' font-family='Arial'>
+    No Image
+  </text>
+</svg>
+`);
+
+const loadingEl = document.getElementById('loading');
+const gameContent = document.getElementById('gameContent');
+
+const gameElements = {
+    logo: document.getElementById('gameLogo'),
+    title: document.getElementById('gameTitle'),
+    titleDynamic: document.getElementById('gameTitleDynamic'),
+    desc: document.getElementById('gameDescription'),
+    rating: document.getElementById('ratingScore'),
+    stars: document.getElementById('gameStars'),
+    screenshots: document.getElementById('screenshotsContainer'),
+    comments: document.getElementById('commentsSection'),
+    similar: document.getElementById('otherGamesGrid'),
+    urlSection: document.getElementById('gameUrlSection'),
+    urlLink: document.getElementById('gameUrlLink'),
+    headerTitle: document.getElementById('headerTitle'),
+    install: document.getElementById('installButton')
+};
+
+function getRandomItems(arr, count) {
+    return [...arr].sort(() => 0.5 - Math.random())
+                   .slice(0, Math.min(count, arr.length));
+}
+
+function loadGame(gameName) {
+
+    const game = gamesData.find(
+        g => g.name.toLowerCase() === gameName.toLowerCase()
+    ) || {
+        name: gameName,
+        image: placeholderImage,
+        desc: 'No description available.',
+        ratings: [],
+        screenshots: []
+    };
+
+    // NEW (fixes problem)
+document.title = 'GameZone Gaming'; // Keep default
+gameElements.titleDynamic.textContent = 'GameZone Gaming'; // Keep default
+gameElements.headerTitle.textContent = 'GameZone'; // Keep header static
+gameElements.title.textContent = game.name; // Only the game section title changes
+
+    gameElements.logo.src = game.image || placeholderImage;
+    gameElements.logo.onerror = () => {
+        gameElements.logo.src = placeholderImage;
+    };
+
+    gameElements.desc.textContent =
+        game.desc || 'No description available.';
+
+    // Rating
+    const ratings = game.ratings || [];
+    const avg = ratings.length
+        ? ratings.reduce((a, b) => a + b, 0) / ratings.length
+        : 4.0;
+
+    gameElements.rating.textContent = avg.toFixed(1);
+    gameElements.stars.textContent = '⭐'.repeat(Math.floor(avg));
+
+    // Game URL
+    if (game.url && game.url.trim()) {
+        gameElements.urlLink.href = game.url;
+        gameElements.urlLink.textContent = game.url;
+        gameElements.urlSection.style.display = 'block';
+    } else {
+        gameElements.urlSection.style.display = 'none';
+    }
+
+    // Screenshots
+    gameElements.screenshots.innerHTML = '';
+    const screenshots = game.screenshots || [];
+
+    if (screenshots.length) {
+        screenshots.forEach((img, i) => {
+            const div = document.createElement('div');
+            div.className = 'screenshot';
+            div.style.backgroundImage = `url(${img})`;
+            div.title = `Screenshot ${i + 1}`;
+            gameElements.screenshots.appendChild(div);
+        });
+    } else {
+        for (let i = 0; i < 3; i++) {
+            const div = document.createElement('div');
+            div.className = 'screenshot';
+            div.style.backgroundImage = `url(${game.image || placeholderImage})`;
+            gameElements.screenshots.appendChild(div);
+        }
+    }
+
+    // Reviews
+    gameElements.comments.innerHTML = '';
+    const profiles = getRandomItems(profileImages, 6);
+    const reviews = getRandomItems(reviewTexts, 6);
+
+    for (let i = 0; i < 6; i++) {
+
+        const stars = Math.floor(Math.random() * 2) + 4;
+        const days = Math.floor(Math.random() * 20);
+
+        gameElements.comments.innerHTML += `
+        <div class="review-card">
+            <div style="display:flex;gap:12px;">
+                <img src="${profiles[i] || placeholderImage}"
+                     style="width:45px;height:45px;border-radius:50%;object-fit:cover;border:2px solid #00ffc8;">
+                <div>
+                    <div class="review-user">
+                        User${Math.floor(Math.random() * 999)}
+                    </div>
+                    <div class="review-meta">
+                        ${'⭐'.repeat(stars)} • ${days === 0 ? 'Today' : days + ' days ago'}
+                    </div>
+                    <div style="margin-top:6px;color:#ccc;">
+                        ${reviews[i]}
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    // Similar Games
+    gameElements.similar.innerHTML = '';
+
+    const similar = gamesData
+        .filter(g => g.name.toLowerCase() !== game.name.toLowerCase())
+        .slice(0, 8);
+
+    similar.forEach(other => {
+        const item = document.createElement('div');
+        item.className = 'similar-item';
+
+        item.innerHTML = `
+            <img src="${other.image || placeholderImage}"
+                 onerror="this.src='${placeholderImage}'">
+            <p>${other.name}</p>
+        `;
+
+        item.onclick = () => loadGame(other.name);
+        gameElements.similar.appendChild(item);
+    });
+}
+
+// Install button
+gameElements.install.onclick = function () {
+    this.textContent = 'Installed ✅';
+    this.style.background = 'linear-gradient(135deg,#4caf50,#45a049)';
+    this.disabled = true;
+
+    setTimeout(() => {
+        this.textContent = 'Install Again';
+        this.style.background = 'linear-gradient(135deg,#00ffc8,#0066ff)';
+        this.disabled = false;
+    }, 3000);
+};
+
+function logout() {
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('username');
+    window.location.href = 'login.html';
+}
+
+function init() {
+
+    gamesData = JSON.parse(localStorage.getItem('gamesData')) || [];
+
+    if (!gamesData.length) {
+        loadingEl.innerHTML =
+            'No games found. <a href="admin.html" style="color:#00ffc8;">Add from admin!</a>';
+        return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const gameName = params.get('game') || gamesData[0].name;
+
+    loadingEl.style.display = 'none';
+    gameContent.style.display = 'block';
+
+    loadGame(gameName);
+}
+
+setTimeout(init, 100);
+</script>
+
+</body>
+</html>
